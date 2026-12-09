@@ -90,7 +90,7 @@ Named animations, from the `@theme` block:
 
 Press feedback transitions colors over 150ms.
 
-**`prefers-reduced-motion`**: the theme transitions are removed, press feedback does not transition, the sheet, the side panel, the floating illustration and the error notice do not animate (`motion-reduce:animate-none`, `motion-safe:` on the notice), and a side panel unmounts at once instead of waiting for its exit animation.
+**`prefers-reduced-motion`**: the theme transitions are removed, press feedback does not transition, the sheet, the side panel, the floating illustration the error notice and the splash spinner do not animate (`motion-reduce:animate-none`, or `motion-safe:` on the notice and the spinner), and a side panel unmounts at once instead of waiting for its exit animation.
 
 ## Shared components
 
@@ -108,7 +108,7 @@ Both carry `role="dialog"` and `aria-modal`; their close button is silent (`data
 
 **Interface sounds.** The `sound` preference is off by default. When on, `SoundEffects` (`src/components/sound/sound-effects.tsx`) plays a sound per interaction: `tap` on a button or link, `toggleOn` / `toggleOff` on a switch, `select` when a select changes; the layers play `open` and `close`. An element inside `data-sound="none"` is silent. Every sound is a short oscillator note generated with the Web Audio API (`src/lib/sound/sound.ts`): no audio file is downloaded or cached. Peak gain is 0.12, the same sound is not replayed within 30ms, and the audio context is created on the first sound, from a user gesture. Off, nothing plays and no context is created.
 
-**Keyboard shortcuts.** Single letters, handled by `useKeyboardShortcuts` in the event list screen: `p` opens or closes the settings, `s` opens the search, `r` syncs (when online), `n` scrolls to the next day, `b` to the previous day, `t` to today. They are ignored while typing in a field, with Ctrl, Cmd or Alt held, while a sheet is open, and before the list is shown (loading, login, sync error). While the settings panel is open only `p` works; while the event details panel is open none does.
+**Keyboard shortcuts.** Single letters, handled by `useKeyboardShortcuts` in the event list screen: `p` opens or closes the settings, `s` opens the search, `r` syncs (when online), `n` scrolls to the next day, `b` to the previous day, `t` to today. They are ignored while typing in a field or composing text, with Ctrl, Cmd or Alt held, while a sheet is open, and before the list is shown (loading, login, sync error). While the settings panel is open only `p` works; while the event details panel is open none does.
 
 ## Accessibility rules
 
