@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# Prepares a fresh worktree: local files copied from the main clone, dependencies, agent
+# plugins, test browser. Safe to run again. See agent-setup.json.
+set -euo pipefail
+
+cd "$(dirname "$0")/.."
+root="$(pwd)"
+common="$(cd "$(git rev-parse --git-common-dir)" && pwd)"
+main="$(dirname "$common")"
+
+# Untracked local files a worktree needs. Never overwrites an existing file.
+if [ "$main" != "$root" ]; then
+  if [ ! -f .env.local ]; then
+    if [ ! -f "$main/.env.local" ]; then
+      echo "setup: $main/.env.local is missing. Create it there from .env.example, then run scripts/setup again." >&2
+      exit 1
+    fi
+    cp "$main/.env.local" .env.local
+  fi
+  # Optional development data, only copied when the main clone has it.
+  if [ ! -f .dev-fake-events.local.json ] && [ -f "$main/.dev-fake-events.local.json" ]; then
+    cp "$main/.dev-fake-events.local.json" .dev-fake-events.local.json
+  fi
+fi
+
+pnpm install --frozen-lockfile
+pnpm exec agent-deck install --frozen
+pnpm exec playwright install chromium
