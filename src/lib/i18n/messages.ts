@@ -104,6 +104,7 @@ export type Messages = {
 	closeSearch: string;
 	noResults: string;
 	openInGoogleCalendar: string;
+	directions: string;
 	joinMeeting: string;
 };
 

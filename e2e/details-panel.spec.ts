@@ -26,9 +26,13 @@ const E2 = timed(
 
 test.use({ locale: "fr-FR", timezoneId: "Europe/Paris" });
 
-async function openList(page: Page) {
+async function openList(page: Page, mapApp?: "auto" | "apple" | "google") {
 	await page.clock.setFixedTime(NOW);
-	await seedCache(page, { events: [E1, E2], calendars });
+	await seedCache(page, {
+		events: [E1, E2],
+		calendars,
+		meta: mapApp ? { preferences: { mapApp } } : {},
+	});
 	await page.goto("/");
 	await expect(page.getByTestId("event-E1")).toBeVisible();
 }
@@ -93,6 +97,52 @@ test("hides the Google Calendar link when the event has none", async ({
 	await expect(
 		panel(page).getByRole("link", { name: "Ouvrir dans Google Agenda" }),
 	).toHaveCount(0);
+});
+
+const PLACE_URL =
+	"https://www.google.com/maps/search/?api=1&query=12%20rue%20Neuve";
+const APPLE_ROUTE = "https://maps.apple.com/?daddr=12%20rue%20Neuve";
+const GOOGLE_ROUTE =
+	"https://www.google.com/maps/dir/?api=1&destination=12%20rue%20Neuve";
+
+test("shows a Directions link under the address only for an event with one", async ({
+	page,
+}) => {
+	await openList(page);
+	await page.getByTestId("event-E1").click();
+	await expect(
+		panel(page).getByRole("link", { name: "Itinéraire" }),
+	).toBeVisible();
+	await panel(page).getByRole("button", { name: "Fermer" }).click();
+	await expect(panel(page)).toHaveCount(0);
+
+	await page.getByTestId("event-E2").click();
+	await expect(panel(page)).toBeVisible();
+	await expect(
+		panel(page).getByRole("link", { name: "Itinéraire" }),
+	).toHaveCount(0);
+});
+
+for (const [mapApp, route] of [
+	["apple", APPLE_ROUTE],
+	["google", GOOGLE_ROUTE],
+	["auto", GOOGLE_ROUTE],
+] as const) {
+	test(`opens the route in the "${mapApp}" map app`, async ({ page }) => {
+		await openList(page, mapApp);
+		await page.getByTestId("event-E1").click();
+		await expect(
+			panel(page).getByRole("link", { name: "Itinéraire" }),
+		).toHaveAttribute("href", route);
+	});
+}
+
+test("keeps the address as a link to the place", async ({ page }) => {
+	await openList(page);
+	await page.getByTestId("event-E1").click();
+	await expect(
+		panel(page).getByRole("link", { name: "12 rue Neuve" }),
+	).toHaveAttribute("href", PLACE_URL);
 });
 
 test("closes with the cross without adding history entries", async ({

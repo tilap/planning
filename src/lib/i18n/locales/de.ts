@@ -74,6 +74,7 @@ export const de: Messages = {
 	closeSearch: "Suche schließen",
 	noResults: "Keine Ergebnisse",
 	openInGoogleCalendar: "In Google Kalender öffnen",
+	directions: "Route",
 	joinMeeting: "Der Videokonferenz beitreten",
 	failureExplanation: {
 		offline:
