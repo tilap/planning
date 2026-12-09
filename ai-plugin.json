@@ -4,7 +4,7 @@
 			"id": "project-docs",
 			"source": "github:tilap/pinkpuma-toolbelt",
 			"plugin": "project-docs",
-			"ref": "project-docs-v0.2.0"
+			"ref": "project-docs-v0.4.0"
 		},
 		{
 			"id": "ui-ux-pro-max-skill",
