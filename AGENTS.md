@@ -49,6 +49,14 @@ Work reaches `main` through a pull request. No direct commit on `main`.
 
 When code changes, update in the same change the documents under `docs/` whose `covers` field touches that code, then regenerate the index. See [docs/INDEX.md](docs/INDEX.md).
 
+## Worktree setup
+
+`agent-setup.json` names the commands that prepare a worktree (`setup`) and check what the
+project needs (`check`). Run `setup` in every new worktree, manual sessions included. Run
+`check` once before starting a piece of work, not in the worktrees created while doing it. A
+change that adds a variable, an access or an install step updates these commands in the same
+change.
+
 <!-- agent-deck:skills:start -->
 ## Skills
 

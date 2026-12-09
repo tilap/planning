@@ -29,7 +29,7 @@ Start here. Pick the one or two documents that answer your question, then open o
 
 | Document | Answers | Status | Verified |
 | -------- | ------- | ------ | -------- |
-| [operations/DEVELOPMENT.md](./operations/DEVELOPMENT.md) | Prerequisites, commands, environment variables and code conventions. | verified | 2026-11-21 |
+| [operations/DEVELOPMENT.md](./operations/DEVELOPMENT.md) | Prerequisites, commands, environment variables and code conventions. | verified | 2026-12-09 |
 | [operations/RUNBOOKS.md](./operations/RUNBOOKS.md) | Deploy on Vercel, sign in again after a revocation, change the encryption key. | verified | 2026-11-21 |
 | [operations/SETUP.md](./operations/SETUP.md) | Step by step, what you do by hand: Google Cloud, local run, Vercel, first sign-in, iPhone installation, troubleshooting. | verified | 2026-11-21 |
 | [operations/TESTING.md](./operations/TESTING.md) | The three test seams, the tools, what is proved automatically and what stays manual. | verified | 2026-11-21 |

@@ -1,0 +1,47 @@
+#!/usr/bin/env bash
+# Checks what the project permanently needs and changes nothing. Reports every problem in one
+# run. Makes no network call. See agent-setup.json.
+set -uo pipefail
+
+cd "$(dirname "$0")/.."
+problems=0
+fail() { echo "check: $1" >&2; problems=$((problems + 1)); }
+
+# Tools and versions.
+want_node="$(tr -d 'v \n' < .nvmrc)"
+if ! command -v node >/dev/null 2>&1; then
+  fail "node is not installed. Install Node ${want_node} (version in .nvmrc)."
+else
+  have_node="$(node -p 'process.versions.node.split(".")[0]')"
+  [ "$have_node" = "${want_node%%.*}" ] || fail "node ${have_node} is active, .nvmrc asks for ${want_node}. Switch with 'nvm use' (or your version manager)."
+fi
+
+want_pnpm="$(sed -n 's/.*"packageManager": "pnpm@\([^"]*\)".*/\1/p' package.json)"
+if ! command -v pnpm >/dev/null 2>&1; then
+  fail "pnpm is not installed. Install pnpm ${want_pnpm} ('corepack enable' then 'corepack prepare pnpm@${want_pnpm} --activate')."
+else
+  have_pnpm="$(pnpm --version 2>/dev/null)"
+  [ "$have_pnpm" = "$want_pnpm" ] || fail "pnpm ${have_pnpm} is active, package.json asks for ${want_pnpm}. Run 'corepack prepare pnpm@${want_pnpm} --activate'."
+fi
+
+command -v git >/dev/null 2>&1 || fail "git is not installed. Install git."
+
+# Variables, validated by src/env.ts the way Next.js loads them (.env, then .env.local; the
+# shell wins). Only the names and the reasons are printed, never a value.
+if [ ! -f .env.local ] && [ -z "${GOOGLE_CLIENT_ID:-}" ]; then
+  fail ".env.local is missing. Create it from .env.example and fill GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, COOKIE_ENCRYPTION_KEY, ALLOWED_EMAILS and APP_URL (see docs/operations/SETUP.md)."
+elif [ ! -d node_modules/@t3-oss ]; then
+  fail "dependencies are not installed. Run scripts/setup."
+elif command -v node >/dev/null 2>&1; then
+  if ! out="$(node --env-file-if-exists=.env --env-file-if-exists=.env.local -e 'import("./src/env.ts")' 2>&1)"; then
+    reasons="$(printf '%s\n' "$out" | grep '^- ' || true)"
+    fail "environment variables are invalid (fix them in .env.local, template in .env.example):
+${reasons:-$(printf '%s\n' "$out" | head -3)}"
+  fi
+fi
+
+if [ "$problems" -gt 0 ]; then
+  echo "check: ${problems} problem(s) found." >&2
+  exit 1
+fi
+echo "check: ready."
