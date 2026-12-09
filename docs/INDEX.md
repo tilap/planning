@@ -19,6 +19,12 @@ Start here. Pick the one or two documents that answer your question, then open o
 | [architecture/DATA-MODEL.md](./architecture/DATA-MODEL.md) | What the phone keeps in its local memory, its shapes and its version. | verified | 2026-11-21 |
 | [architecture/THREAT-MODEL.md](./architecture/THREAT-MODEL.md) | What to protect (Google token, calendar data), against whom, and what is accepted. | verified | 2026-11-21 |
 
+## Design — how it looks and behaves
+
+| Document | Answers | Status | Verified |
+| -------- | ------- | ------ | -------- |
+| [design/DESIGN-SYSTEM.md](./design/DESIGN-SYSTEM.md) | The visual intent, tokens, themes, palettes, motion, shared components, interaction and accessibility rules of the interface. | verified | 2026-12-09 |
+
 ## Decisions — what was already settled
 
 | Document | Answers | Status | Verified |
