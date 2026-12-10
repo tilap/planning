@@ -17,7 +17,7 @@ import type {
 } from "@/lib/events/types";
 import type { Messages } from "@/lib/i18n/messages";
 import { descriptionText } from "@/utils/description-text";
-import { type MapApp, mapsUrl } from "@/utils/maps-url";
+import { directionsUrl, type MapApp, mapsUrl } from "@/utils/maps-url";
 import { safeHttpUrl } from "@/utils/safe-url";
 import { LinkedText } from "./linked-text";
 
@@ -297,6 +297,14 @@ export function EventDetails({
 					>
 						{event.location}
 					</a>
+					<a
+						href={directionsUrl(event.location, mapApp, navigator.userAgent)}
+						target="_blank"
+						rel="noopener noreferrer"
+						className={`${pressable} mt-2 flex min-h-touch w-fit items-center rounded-control border border-line bg-surface px-4 font-medium text-accent active:bg-accent-soft`}
+					>
+						{messages.directions}
+					</a>
 				</Row>
 			) : null}
 			{description ? (
@@ -319,28 +327,30 @@ export function EventDetails({
 					</ul>
 				</Row>
 			) : null}
-			<div className="space-y-2">
-				{meetingUrl ? (
-					<a
-						href={meetingUrl}
-						target="_blank"
-						rel="noopener noreferrer"
-						className={`${pressable} flex min-h-touch items-center justify-center rounded-control bg-accent px-4 font-medium text-accent-fg active:opacity-80`}
-					>
-						{messages.joinMeeting}
-					</a>
-				) : null}
-				{htmlLink ? (
-					<a
-						href={htmlLink}
-						target="_blank"
-						rel="noopener noreferrer"
-						className={`${pressable} flex min-h-touch items-center justify-center rounded-control border border-line bg-surface px-4 font-medium text-accent active:bg-accent-soft`}
-					>
-						{messages.openInGoogleCalendar}
-					</a>
-				) : null}
-			</div>
+			{meetingUrl || htmlLink ? (
+				<div className="space-y-2 pt-3">
+					{meetingUrl ? (
+						<a
+							href={meetingUrl}
+							target="_blank"
+							rel="noopener noreferrer"
+							className={`${pressable} flex min-h-touch items-center justify-center rounded-control bg-accent px-4 font-medium text-accent-fg active:opacity-80`}
+						>
+							{messages.joinMeeting}
+						</a>
+					) : null}
+					{htmlLink ? (
+						<a
+							href={htmlLink}
+							target="_blank"
+							rel="noopener noreferrer"
+							className={`${pressable} flex min-h-touch items-center justify-center rounded-control border border-line bg-surface px-4 font-medium text-accent active:bg-accent-soft`}
+						>
+							{messages.openInGoogleCalendar}
+						</a>
+					) : null}
+				</div>
+			) : null}
 		</div>
 	);
 }

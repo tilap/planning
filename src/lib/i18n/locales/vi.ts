@@ -72,6 +72,7 @@ export const vi: Messages = {
 	closeSearch: "Đóng tìm kiếm",
 	noResults: "Không có kết quả",
 	openInGoogleCalendar: "Mở trong Google Calendar",
+	directions: "Chỉ đường",
 	joinMeeting: "Tham gia cuộc họp video",
 	failureExplanation: {
 		offline: "Không có kết nối internet. Hãy kiểm tra mạng rồi thử lại.",

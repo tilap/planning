@@ -2,7 +2,7 @@
 title: User guide
 summary: Install Planning on a phone and use it day to day: sign in, read the list, search, settings, offline.
 status: verified
-last_verified: 2026-11-21
+last_verified: 2026-12-09
 covers:
   - src/app/**
   - src/app/manifest.ts
@@ -40,7 +40,7 @@ Open the address in Chrome, open the menu, and choose **Install app** (or **Add 
 
 ## Settings
 
-Open them with the gear icon (or `p` on a keyboard). You can choose which calendars are visible, the language (English, French, Spanish, Italian, German, Vietnamese), the 12 h or 24 h clock, the date format, the theme, the map app for addresses, how far back and ahead events are kept, a left-handed layout and sounds. They are stored on your device only.
+Open them with the gear icon (or `p` on a keyboard). You can choose which calendars are visible, the language (English, French, Spanish, Italian, German, Vietnamese), the 12 h or 24 h clock, the date format, the theme, the map app for addresses and for the "Directions" button of an event, how far back and ahead events are kept, a left-handed layout and sounds. They are stored on your device only.
 
 **Sign out** revokes the access at Google and empties the memory of the app on this device.
 

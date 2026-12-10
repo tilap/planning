@@ -87,5 +87,6 @@ export const en: Messages = {
 	closeSearch: "Close search",
 	noResults: "No results",
 	openInGoogleCalendar: "Open in Google Calendar",
+	directions: "Directions",
 	joinMeeting: "Join the video meeting",
 };

@@ -76,6 +76,7 @@ export const it: Messages = {
 	closeSearch: "Chiudi la ricerca",
 	noResults: "Nessun risultato",
 	openInGoogleCalendar: "Apri in Google Calendar",
+	directions: "Indicazioni",
 	joinMeeting: "Partecipa alla videochiamata",
 	failureExplanation: {
 		offline: "Non c'è connessione a internet. Controlla la rete, poi riprova.",

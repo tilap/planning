@@ -9,7 +9,7 @@ Start here. Pick the one or two documents that answer your question, then open o
 | Document | Answers | Status | Verified |
 | -------- | ------- | ------ | -------- |
 | [context/GLOSSARY.md](./context/GLOSSARY.md) | The project vocabulary: the words to use in code, issues and the interface. | verified | 2026-11-21 |
-| [context/PRODUCT.md](./context/PRODUCT.md) | What Planning does, for whom, and the business rules that define it. | verified | 2026-11-21 |
+| [context/PRODUCT.md](./context/PRODUCT.md) | What Planning does, for whom, and the business rules that define it. | verified | 2026-12-09 |
 
 ## Architecture — how it is built
 
@@ -39,7 +39,7 @@ Start here. Pick the one or two documents that answer your question, then open o
 | [operations/RUNBOOKS.md](./operations/RUNBOOKS.md) | Deploy on Vercel, sign in again after a revocation, change the encryption key. | verified | 2026-11-21 |
 | [operations/SETUP.md](./operations/SETUP.md) | Step by step, what you do by hand: Google Cloud, local run, Vercel, first sign-in, iPhone installation, troubleshooting. | verified | 2026-11-21 |
 | [operations/TESTING.md](./operations/TESTING.md) | The three test seams, the tools, what is proved automatically and what stays manual. | verified | 2026-11-21 |
-| [operations/USER-GUIDE.md](./operations/USER-GUIDE.md) | Install Planning on a phone and use it day to day: sign in, read the list, search, settings, offline. | verified | 2026-11-21 |
+| [operations/USER-GUIDE.md](./operations/USER-GUIDE.md) | Install Planning on a phone and use it day to day: sign in, read the list, search, settings, offline. | verified | 2026-12-09 |
 
 ## Status legend
 

@@ -88,5 +88,6 @@ export const fr: Messages = {
 	closeSearch: "Fermer la recherche",
 	noResults: "Aucun résultat",
 	openInGoogleCalendar: "Ouvrir dans Google Agenda",
+	directions: "Itinéraire",
 	joinMeeting: "Rejoindre la visioconférence",
 };
