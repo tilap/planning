@@ -14,14 +14,14 @@ playwright-report
 .ai/current
 ai-plugin.local.json
 .cursor/rules/agent-deck-profile.mdc
-/.claude/plugins/project-docs
+/.claude/plugins/doc
 /.claude/plugins/ui-ux-pro-max-skill
-/.claude/skills/project-docs
+/.claude/skills/doc-sync
 /.claude/skills/ui-styling
 /.claude/skills/ui-ux-pro-max
-/.cursor/plugins/project-docs
+/.cursor/plugins/doc
 /.cursor/plugins/ui-ux-pro-max-skill
-/.cursor/skills/project-docs
+/.cursor/skills/doc-sync
 /.cursor/skills/ui-styling
 /.cursor/skills/ui-ux-pro-max
 # <<< @toolmesh/agent-deck

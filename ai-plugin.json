@@ -1,10 +1,9 @@
 {
 	"plugins": [
 		{
-			"id": "project-docs",
-			"source": "github:tilap/pinkpuma-toolbelt",
-			"plugin": "project-docs",
-			"ref": "project-docs-v0.4.0"
+			"id": "doc",
+			"source": "github:annex-hq/agent-pack-project",
+			"plugin": "doc"
 		},
 		{
 			"id": "ui-ux-pro-max-skill",

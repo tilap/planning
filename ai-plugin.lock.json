@@ -3,22 +3,21 @@
   "writeAgentsMd": true,
   "plugins": [
     {
-      "id": "project-docs",
+      "id": "doc",
       "request": {
-        "id": "project-docs",
-        "source": "github:tilap/pinkpuma-toolbelt",
-        "plugin": "project-docs",
-        "ref": "project-docs-v0.4.0"
+        "id": "doc",
+        "source": "github:annex-hq/agent-pack-project",
+        "plugin": "doc"
       },
       "resolved": {
         "type": "git",
-        "url": "https://github.com/tilap/pinkpuma-toolbelt.git",
-        "sha": "77f10273f2fd80f9fc9cf70b73b98c221d415adf"
+        "url": "https://github.com/annex-hq/agent-pack-project.git",
+        "sha": "5cd2466f458ad1234de863508aa0dc41e120f36b"
       },
-      "integrity": "sha256-8df1ece040e2db15eae48533b1d80313ba6516e4e554c88d548dab10b4b702f6",
+      "integrity": "sha256-3c065f9e98562c0afe34e9a9381b09c536e4b9eb2ac2145a96220caf85bf0f54",
       "components": {
         "skills": [
-          "project-docs"
+          "doc-sync"
         ],
         "agents": [],
         "commands": [],
@@ -28,8 +27,8 @@
       },
       "agentsSnippets": [
         {
-          "skill": "project-docs",
-          "body": "- **Code change.** If the `project-docs` skill is available, follow it in the same task and update the docs that cover what changed. Do not wait for a separate request to update the documentation."
+          "skill": "doc-sync",
+          "body": "- **Code change.** If the `doc-sync` skill is available, follow it in the same task to bring the project's documentation up to date with what changed. Do not wait for a separate request to update the documentation."
         }
       ]
     },
