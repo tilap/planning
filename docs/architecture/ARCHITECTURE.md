@@ -2,7 +2,7 @@
 title: Architecture
 summary: How Planning is built: browser, sync route, Google sign-in, PWA.
 status: verified
-last_verified: 2026-11-21
+last_verified: 2026-12-10
 covers:
   - src/**
   - public/**
@@ -46,7 +46,7 @@ Phone (PWA)                                  Server (Vercel)                  Go
 
 **Route errors**: 400 `bad_request` (a missing or other `past`, `ahead` or `tz`, including any free `timeMin`/`timeMax` sent instead), 401 `not_signed_in`, 401 `access_revoked`, 429 `quota`, 502 `upstream`, 502 `calendar_api_disabled` (Google answered `accessNotConfigured`), 403 `calendar_permission_missing` (Google answered `insufficientPermissions`). The route logs the status and reason Google answered, never a token. Offline, it is the client `fetch` that fails.
 
-**Sign-in**: `GET /api/auth/google` redirects to Google (read-only calendar access + e-mail); `GET /api/auth/callback` checks the state, checks the address with `isAllowed` (`src/lib/auth/access.ts`: an address of `ALLOWED_EMAILS`, which are the admins (`isAdmin`, `src/lib/auth/admin.ts`), or, when the users feature is on, one of the table `allowed_emails`, `src/lib/users/store.ts`; `isUsersEnabled`, `src/lib/users/enabled.ts`, is the single place that decides it: `DATABASE_URL` is set, or `DEV_FAKE_DATA=1`), sets the `session` cookie, which holds the refresh token and the address (a cookie made of the bare token, from before, still works and has no admin rights); `GET /api/auth/session` tells whether the session is valid (its address must still be allowed) and whether it has the admin profile (`{ signedIn, admin, usersEnabled }`, for the interface only: `usersEnabled` is the users feature flag, and the settings show the Administrator section only to an admin when it is true; any admin route checks `isAdmin(readSession(request)?.email)` itself); `POST /api/auth/logout` revokes the access and deletes the cookie.
+**Sign-in**: `GET /api/auth/google` redirects to Google (read-only calendar access + e-mail); `GET /api/auth/callback` checks the state, checks the address with `isAllowed` (`src/lib/auth/access.ts`: an address of `ALLOWED_EMAILS`, which are the admins (`isAdmin`, `src/lib/auth/admin.ts`), or, when the users feature is on, one of the table `allowed_emails`, `src/lib/users/store.ts`; `isUsersEnabled`, `src/lib/users/enabled.ts`, is the single place that decides it: `DATABASE_URL` is set, or `DEV_FAKE_DATA=1`), sets the `session` cookie, which holds the refresh token and the address (a cookie that does not hold both is ignored); `GET /api/auth/session` tells whether the session is valid (its address must still be allowed) and whether it has the admin profile (`{ signedIn, admin, usersEnabled }`, for the interface only: `usersEnabled` is the users feature flag, and the settings show the Administrator section only to an admin when it is true; any admin route checks `isAdmin(readSession(request)?.email)` itself); `POST /api/auth/logout` revokes the access and deletes the cookie.
 
 **Allowed addresses**: `GET`, `POST` and `DELETE /api/admin/users` (admins only, checked on the server) list, add and remove the addresses of the table; 404 `users_disabled` for an admin when the users feature is off (403 `forbidden` for anyone else, as always); 401 `not_signed_in` on `/api/sync` when the address is no longer allowed; 502 when the database cannot be reached.
 
