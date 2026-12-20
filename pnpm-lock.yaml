@@ -40,8 +40,8 @@ importers:
         specifier: 4.3.5
         version: 4.3.5
       '@toolmesh/agent-deck':
-        specifier: 0.1.2
-        version: 0.1.2
+        specifier: 1.0.0
+        version: 1.0.0
       '@types/node':
         specifier: 26.6.6
         version: 26.6.6
@@ -729,8 +729,8 @@ packages:
   '@tailwindcss/postcss@4.3.5':
     resolution: {integrity: sha512-FAV37Tlx9wBiT/hkfgVD0Q6CWsP2oUX3lf28nrfjW8+ksILjnpuFulUqWDfNR4/ZiEHHDRBX8DUTzD1Rys687A==}
 
-  '@toolmesh/agent-deck@0.1.2':
-    resolution: {integrity: sha512-RcjC+OKq5zs66MWkTjJWqGRTr1dPCs5CwFlbSG2nHE5KYWLO7vcI9VIVer2kEkRsOJ+ms3BR2RdkqUcE4FyWCw==}
+  '@toolmesh/agent-deck@1.0.0':
+    resolution: {integrity: sha512-iRojXLMTErK/8umIwHlzneD+qq9wmNiKvYreJlq4zyqy0jJM1oGMTXNQDEC+c8U4Snr4ejPiewkzIsvh5vLMbQ==}
     engines: {node: '>=22.14'}
     hasBin: true
 
@@ -1824,7 +1824,7 @@ snapshots:
       postcss: 8.5.33
       tailwindcss: 4.3.5
 
-  '@toolmesh/agent-deck@0.1.2': {}
+  '@toolmesh/agent-deck@1.0.0': {}
 
   '@tybys/wasm-util@0.10.5':
     dependencies:

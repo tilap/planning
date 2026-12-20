@@ -10,9 +10,9 @@ playwright-report
 .vitest
 
 # >>> @toolmesh/agent-deck (managed: rewritten by agent-deck install)
-.ai/installed/
-.ai/current
-ai-plugin.local.json
+.ai/agent-deck/installed/
+.ai/agent-deck/current
+agent-deck.local.json
 .cursor/rules/agent-deck-profile.mdc
 /.claude/plugins/doc
 /.claude/plugins/ui-ux-pro-max-skill

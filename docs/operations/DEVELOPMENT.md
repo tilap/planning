@@ -2,7 +2,7 @@
 title: Development
 summary: Prerequisites, commands, environment variables and code conventions.
 status: verified
-last_verified: 2026-12-09
+last_verified: 2026-12-20
 covers:
   - package.json
   - agent-setup.json
@@ -16,8 +16,8 @@ covers:
   - src/config/**
   - .env.example
   - playwright.config.ts
-  - ai-plugin.json
-  - ai-plugin.lock.json
+  - agent-deck.json
+  - agent-deck.lock.json
 ---
 
 # Development
@@ -30,7 +30,7 @@ Node (version in `.nvmrc`) and pnpm (version in `packageManager`).
 
 `agent-setup.json` names two commands, both run from the root of a worktree and never prompting:
 
-- `scripts/setup` prepares a new worktree: it copies `.env.local` (and `.dev-fake-events.local.json` when present) from the main clone without overwriting, then runs `pnpm install --frozen-lockfile`, `agent-deck install --frozen` and the Playwright Chromium install. It can be run again.
+- `scripts/setup` prepares a new worktree: it copies `.env.local` (and `.dev-fake-events.local.json` when present) from the main clone without overwriting, then runs `pnpm install --frozen-lockfile`, `pnpm exec agent-deck install --frozen` and the Playwright Chromium install. It can be run again.
 - `scripts/check-env` runs once before a piece of work and changes nothing: Node and pnpm versions (from `.nvmrc` and `packageManager`), git, and the variables validated by `src/env.ts` the way Next.js loads them. It makes no network call and prints no value.
 
 A change that adds a variable or an install step updates these scripts.
@@ -53,7 +53,7 @@ pnpm icons
 
 `pnpm e2e` runs Playwright against the production build.
 
-`@toolmesh/agent-deck` is a devDependency. After `pnpm install`, `pnpm exec agent-deck install --frozen` restores the agent plugins and skills pinned in `ai-plugin.json` / `ai-plugin.lock.json` (into `.ai/installed/` and the host copies). Change the set with `pnpm exec agent-deck add` / `remove`, then commit both plugin files.
+`@toolmesh/agent-deck` is a devDependency. After `pnpm install`, `pnpm exec agent-deck install --frozen` restores the agent plugins and skills pinned in `agent-deck.json` / `agent-deck.lock.json` (into `.ai/agent-deck/installed/` and the host copies). Change the set with `pnpm exec agent-deck add` / `remove`, then commit both plugin files.
 
 ## Continuous integration
 

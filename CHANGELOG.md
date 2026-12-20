@@ -13,3 +13,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Installable PWA with a service worker, so the app opens offline.
 - `DEV_FAKE_DATA=1 pnpm dev` serves a fake signed-in session and fake events, with no Google call.
 - Documentation under `docs/`, a setup guide, a user guide, and the files of an open source project (MIT license, contributing guide, code of conduct, security policy, issue and pull request templates).
+
+### Changed
+
+- Agent tooling on `@toolmesh/agent-deck` 1.0: its files are `agent-deck.json`, `agent-deck.lock.json` and `.ai/agent-deck/`. A clone installed with 0.1.x follows the agent-deck migration guide once.
