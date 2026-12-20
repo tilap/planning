@@ -9,7 +9,7 @@
 			"!.vitest",
 			"!node_modules",
 			"!pnpm-lock.yaml",
-			"!ai-plugin.lock.json",
+			"!agent-deck.lock.json",
 			"!**/*.md",
 			"!public/sw.js"
 		]
